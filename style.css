@@ -1,0 +1,387 @@
+:root {
+  --bg: #e6f2ff;
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --glass: rgba(255, 255, 255, 0.06);
+  --accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --muted: rgba(255, 255, 255, 0.8);
+  --glass-strong: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #a7d8ff 0%, #eaf6ff 60%);
+  -webkit-font-smoothing: antialiased;
+  color: #09304b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+
+/* App frame */
+.app {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 520px;
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  grid-template-columns: 460px 1fr;
+  gap: 0;
+  box-shadow: 0 30px 80px rgba(7, 24, 40, 0.18);
+}
+
+/* left panel - controls */
+.panel {
+  padding: 34px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  backdrop-filter: blur(8px) saturate(120%);
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+header.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: white;
+  font-weight: 800;
+  font-family: Montserrat, Inter;
+  box-shadow: 0 8px 30px rgba(32, 124, 255, 0.16);
+}
+h1.title {
+  font-size: 1.15rem;
+  margin: 0;
+}
+p.subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.search-box input {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 0;
+  outline: 0;
+  font-size: 1rem;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 255, 255, 0.9)
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.btn {
+  background: linear-gradient(135deg, #0b79ff, #00d2ff);
+  border: 0;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(3, 102, 214, 0.18);
+}
+.small-btn {
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  border-radius: 10px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.toggle {
+  display: flex;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+.toggle button {
+  background: transparent;
+  border: 0;
+  padding: 6px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #013042;
+}
+.toggle button.active {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 18px rgba(3, 102, 214, 0.08);
+}
+
+.meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+.meta small {
+  opacity: 0.7;
+}
+
+.footer-note {
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: rgba(3, 48, 72, 0.75);
+}
+
+/* right - display */
+.display {
+  position: relative;
+  padding: 26px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: flex-start;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02)
+  );
+}
+
+.weather-card {
+  border-radius: 18px;
+  padding: 28px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.02)
+  );
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 24px 60px rgba(3, 16, 27, 0.12);
+}
+.weather-main {
+  flex: 1;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.icon-wrap {
+  width: 170px;
+  height: 170px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.01)
+  );
+}
+
+.temp {
+  font-size: 64px;
+  font-weight: 800;
+  margin: 0;
+}
+.condition {
+  font-size: 20px;
+  color: rgba(3, 48, 72, 0.7);
+  margin-top: 6px;
+}
+
+.city {
+  font-weight: 700;
+  font-size: 24px;
+}
+.time {
+  font-size: 14px;
+  color: rgba(3, 48, 72, 0.7);
+}
+
+.details-row {
+  display: flex;
+  gap: 18px;
+  margin-top: 8px;
+}
+.detail {
+  background: rgba(255, 255, 255, 0.025);
+  padding: 12px 14px;
+  border-radius: 12px;
+  min-width: 120px;
+  text-align: center;
+}
+.detail span {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+}
+.detail small {
+  display: block;
+  margin-top: 6px;
+  color: rgba(3, 48, 72, 0.6);
+}
+
+/* animated sky backgrounds via classes on .display */
+.display.clear {
+  background: linear-gradient(180deg, #b9e8ff 0%, #eaf6ff 100%);
+}
+.display.clouds {
+  background: linear-gradient(180deg, #cfdbe8 0%, #e9eef6 100%);
+}
+.display.rain {
+  background: linear-gradient(180deg, #9fb6d4 0%, #dbeaf6 100%);
+}
+.display.snow {
+  background: linear-gradient(180deg, #eef6fb 0%, #f7fbff 100%);
+}
+.display.mist {
+  background: linear-gradient(180deg, #dbe7ea 0%, #f0f6f7 100%);
+}
+
+/* subtle animated clouds */
+.clouds-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  opacity: 0.18;
+}
+.cloud {
+  position: absolute;
+  filter: blur(6px);
+  opacity: 0.9;
+}
+.cloud svg {
+  width: 360px;
+  height: auto;
+}
+.cloud.c1 {
+  left: -120px;
+  top: 20px;
+  animation: move 40s linear infinite;
+}
+.cloud.c2 {
+  right: -160px;
+  top: 100px;
+  animation: move 55s linear infinite;
+}
+@keyframes move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-1400px);
+  }
+}
+
+/* rain overlay */
+.rain-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+}
+.raindrop {
+  position: absolute;
+  width: 2px;
+  height: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8),
+    rgba(255, 255, 255, 0.2)
+  );
+  border-radius: 2px;
+  transform: translateY(-40vh);
+  animation: fall 0.9s linear infinite;
+}
+@keyframes fall {
+  to {
+    transform: translateY(120vh);
+  }
+}
+
+/* snow */
+.snow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.flake {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.9;
+  transform: translateY(-60vh);
+  animation: drift 6s linear infinite;
+}
+@keyframes drift {
+  to {
+    transform: translateY(120vh) rotate(360deg);
+  }
+}
+
+/* misc */
+.muted {
+  color: rgba(3, 48, 72, 0.5);
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* responsive */
+@media (max-width: 980px) {
+  .app {
+    grid-template-columns: 1fr;
+    min-height: 670px;
+  }
+  .panel {
+    order: 2;
+  }
+  .display {
+    order: 1;
+  }
+}

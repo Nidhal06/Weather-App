@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Weather App — Dynamic UI</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <section class="panel">
+        <header class="app-header">
+          <div class="logo">W</div>
+          <div>
+            <h1 class="title">Weather — Live</h1>
+            <p class="subtitle">Beautiful, animated & responsive UI</p>
+          </div>
+        </header>
+
+        <div class="search-box" role="search">
+          <input
+            id="cityInput"
+            placeholder="Search city, e.g. Paris"
+            aria-label="City name"
+          />
+          <button id="searchBtn" class="btn">Search</button>
+        </div>
+
+        <div class="controls">
+          <div class="toggle" role="tablist" aria-label="units">
+            <button id="cBtn" class="active" title="Celsius">°C</button>
+            <button id="fBtn" title="Fahrenheit">°F</button>
+          </div>
+
+          <button id="geoBtn" class="btn small-btn" title="Use your location">
+            Use my location
+          </button>
+
+          <div style="margin-left: auto" class="meta">
+            <small id="updatedAt">—</small>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          Tip: press <kbd>Enter</kbd> to search. Background and animations
+          change with current weather.
+        </div>
+      </section>
+
+      <section class="display clear" id="display">
+        <!-- animated layers -->
+        <div class="clouds-layer" id="cloudsLayer"></div>
+        <div class="rain-layer" id="rainLayer"></div>
+        <div class="snow-layer" id="snowLayer"></div>
+
+        <div class="weather-card" role="region" aria-live="polite">
+          <div class="icon-wrap" id="iconWrap" aria-hidden="true">
+            <svg
+              id="weatherSVG"
+              width="140"
+              height="140"
+              viewBox="0 0 64 64"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g id="iconGroup">
+                <path
+                  id="sun"
+                  d="M32 18a9 9 0 1 1 0 18 9 9 0 0 1 0-18z"
+                  fill="#FFD166"
+                />
+                <g id="cloud" opacity="0">
+                  <path
+                    d="M44 36H20a6 6 0 0 1 0-12 9 9 0 0 1 17.12-3.9A7 7 0 0 1 44 36z"
+                    fill="#E6F0FA"
+                  />
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="weather-main">
+            <div>
+              <div class="city" id="cityName">—</div>
+              <div class="time" id="localTime">—</div>
+
+              <div style="margin-top: 8px">
+                <div class="temp" id="temp">--°</div>
+                <div class="condition" id="condition">—</div>
+              </div>
+
+              <div class="details-row" aria-hidden="true">
+                <div class="detail">
+                  <span id="humidity">—</span>
+                  <small>Humidity</small>
+                </div>
+                <div class="detail">
+                  <span id="wind">—</span>
+                  <small>Wind</small>
+                </div>
+                <div class="detail">
+                  <span id="pressure">—</span>
+                  <small>Pressure</small>
+                </div>
+              </div>
+            </div>
+
+            <div style="min-width: 220px; text-align: center">
+              <div id="statusArea">
+                <div
+                  id="loader"
+                  style="display: none"
+                  class="spinner"
+                  aria-hidden="true"
+                ></div>
+              </div>
+
+              <div
+                style="
+                  margin-top: 18px;
+                  font-size: 0.95rem;
+                  color: rgba(3, 48, 72, 0.6);
+                "
+              >
+                <div id="extra">Feels like: <span id="feels">—</span></div>
+                <div style="margin-top: 12px" class="muted">
+                  Data from OpenWeatherMap
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
